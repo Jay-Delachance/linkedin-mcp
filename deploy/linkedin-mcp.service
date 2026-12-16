@@ -1,0 +1,22 @@
+[Unit]
+Description=Serveur MCP LinkedIn
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=linkedin-mcp
+WorkingDirectory=/opt/linkedin-mcp
+ExecStart=/usr/bin/node /opt/linkedin-mcp/dist/http.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+# Durcissement
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/linkedin-mcp/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+{
+  "name": "linkedin-mcp",
+  "version": "0.2.0",
+  "description": "Serveur MCP personnel pour gérer ses posts LinkedIn depuis Claude (brouillons, publication, historique, enregistrements, inspirations)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "serve": "node dist/http.js",
+    "auth": "node dist/auth.js",
+    "publish-due": "node dist/publish-due.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

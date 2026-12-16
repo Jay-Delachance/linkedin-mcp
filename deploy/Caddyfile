@@ -1,0 +1,6 @@
+# Remplacez mcp.nivel.fr par votre sous-domaine.
+# Caddy obtient et renouvelle le certificat HTTPS automatiquement.
+mcp.nivel.fr {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
