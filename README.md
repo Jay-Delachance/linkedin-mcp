@@ -29,11 +29,11 @@ Deux modes :
 
 ## Mode web : déploiement sur un VPS (Ubuntu / Debian)
 
-Exemple avec le sous-domaine `mcp.nivel.fr` : remplacez-le partout par le vôtre.
+Exemple avec le sous-domaine `linkedin-mcp.nivel.fr`.
 
 ### 1. DNS
 
-Créez un enregistrement **A** `mcp` → adresse IP du VPS, chez le gestionnaire DNS de votre domaine.
+Créez un enregistrement **A** `linkedin-mcp` → adresse IP du VPS, chez le gestionnaire DNS de votre domaine.
 Ouvrez les ports 80 et 443 (pare-feu du panneau Hostinger, et `ufw` s'il est actif).
 
 ### 2. Node.js 22
@@ -74,19 +74,19 @@ Installez Caddy (<https://caddyserver.com/docs/install#debian-ubuntu-raspbian>),
 ```bash
 sudo cp deploy/Caddyfile /etc/caddy/Caddyfile   # après y avoir mis votre sous-domaine
 sudo systemctl reload caddy
-curl https://mcp.nivel.fr/health                # doit répondre « ok »
+curl https://linkedin-mcp.nivel.fr/health                # doit répondre « ok »
 ```
 
 Si les ports 80/443 sont déjà pris sur le VPS (Nginx, ou Traefik installé avec n8n par exemple),
-n'installez pas Caddy : ajoutez plutôt une route `mcp.nivel.fr` → `127.0.0.1:3000` dans le proxy existant.
+n'installez pas Caddy : ajoutez plutôt une route `linkedin-mcp.nivel.fr` → `127.0.0.1:3000` dans le proxy existant.
 
 ### 6. Application LinkedIn pour publier
 
 1. Sur <https://www.linkedin.com/developers/apps>, créez une application rattachée à votre page entreprise.
 2. Onglet **Products** : ajoutez **Sign In with LinkedIn using OpenID Connect** et **Share on LinkedIn**.
-3. Onglet **Auth** : ajoutez l'URL de redirection `https://mcp.nivel.fr/callback`.
+3. Onglet **Auth** : ajoutez l'URL de redirection `https://linkedin-mcp.nivel.fr/callback`.
 4. Mettez le *Client ID* et le *Client Secret* dans `.env`, puis `sudo systemctl restart linkedin-mcp`.
-5. Ouvrez `https://mcp.nivel.fr/auth` dans votre navigateur. Il demande un identifiant (n'importe lequel)
+5. Ouvrez `https://linkedin-mcp.nivel.fr/auth` dans votre navigateur. Il demande un identifiant (n'importe lequel)
    et un mot de passe : votre `MCP_SECRET`. Autorisez l'application sur LinkedIn.
 
 Le jeton dure environ 60 jours : repassez par `/auth` quand `etat_connexion` signale qu'il a expiré.
@@ -105,7 +105,7 @@ Réservée aux membres de l'UE/EEE et de Suisse.
 
 Sur claude.ai : **Paramètres → Connecteurs → Ajouter un connecteur personnalisé**.
 
-- URL : `https://mcp.nivel.fr/mcp`
+- URL : `https://linkedin-mcp.nivel.fr/mcp`
 - Dans les options d'authentification, ajoutez un **en-tête de requête** :
   `Authorization` = `Bearer VOTRE_MCP_SECRET`
 
