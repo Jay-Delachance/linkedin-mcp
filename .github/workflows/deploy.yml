@@ -1,0 +1,50 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 72.60.215.163
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+
+            # Premier déploiement ou mise à jour
+            if [ ! -d /opt/linkedin-mcp ]; then
+              cd /opt
+              git clone https://github.com/Jay-Delachance/linkedin-mcp.git
+              cd linkedin-mcp
+              npm ci
+              mkdir -p data
+              cp .env.example .env
+              echo "⚠️  Premier déploiement : configurez /opt/linkedin-mcp/.env puis relancez le workflow"
+
+              # Créer l'utilisateur système
+              useradd --system --home /opt/linkedin-mcp --shell /usr/sbin/nologin linkedin-mcp || true
+              chown -R linkedin-mcp: /opt/linkedin-mcp
+              chmod 600 .env
+
+              # Installer le service
+              cp deploy/linkedin-mcp.service /etc/systemd/system/
+              systemctl daemon-reload
+              systemctl enable linkedin-mcp
+            else
+              cd /opt/linkedin-mcp
+              git pull origin main
+              npm ci
+            fi
+
+            # Build et redémarrage
+            npm run build
+            chown -R linkedin-mcp: /opt/linkedin-mcp
+            systemctl restart linkedin-mcp
+
+            echo "✅ Déploiement terminé"
