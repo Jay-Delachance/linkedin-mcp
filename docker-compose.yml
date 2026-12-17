@@ -1,0 +1,28 @@
+# Déploiement sur le VPS avec Traefik (réseau root_default).
+# Prérequis : un fichier .env dans ce dossier.
+#
+#   docker compose up -d --build
+#
+services:
+  linkedin-mcp:
+    container_name: linkedin-mcp
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./style.md:/app/style.md:ro
+    networks:
+      - root_default
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=root_default"
+      - "traefik.http.routers.linkedin-mcp.rule=Host(`linkedin-mcp.nivel.fr`)"
+      - "traefik.http.routers.linkedin-mcp.entrypoints=web,websecure"
+      - "traefik.http.routers.linkedin-mcp.tls=true"
+      - "traefik.http.routers.linkedin-mcp.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.linkedin-mcp.loadbalancer.server.port=3000"
+
+networks:
+  root_default:
+    external: true
